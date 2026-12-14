@@ -77,12 +77,26 @@ curl http://localhost:8001/stats/<short_id>
 
 ## Публикация на Docker Hub
 
+Образы опубликованы в Docker Hub:
+
+- https://hub.docker.com/r/sdv91/todo-service
+- https://hub.docker.com/r/sdv91/shorturl-service
+
+Команды для повторной публикации:
+
 ```bash
 docker login
-docker tag todo-service <dockerhub_username>/todo-service:latest
-docker tag shorturl-service <dockerhub_username>/shorturl-service:latest
-docker push <dockerhub_username>/todo-service:latest
-docker push <dockerhub_username>/shorturl-service:latest
+docker build -t sdv91/todo-service:latest ./todo_service
+docker build -t sdv91/shorturl-service:latest ./shorturl_service
+docker push sdv91/todo-service:latest
+docker push sdv91/shorturl-service:latest
+```
+
+Запуск опубликованных образов:
+
+```bash
+docker run -d -p 8000:80 -v todo_data:/app/data sdv91/todo-service:latest
+docker run -d -p 8001:80 -v shorturl_data:/app/data sdv91/shorturl-service:latest
 ```
 
 ## Публикация на GitHub
